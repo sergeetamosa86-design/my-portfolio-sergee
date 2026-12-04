@@ -1,4 +1,8 @@
-/* Reset & Base Styles */
+:root {
+  --accent: #2563eb;
+  --accent-dark: #1e3a8a;
+}
+
 * {
   box-sizing: border-box;
   scroll-behavior: smooth;
@@ -17,7 +21,7 @@ body {
 
 /* Hero Header (#home) */
 .header {
-  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+  background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%);
   color: #ffffff;
   text-align: center;
   padding: 50px 20px;
@@ -55,6 +59,16 @@ body {
   font-weight: 600;
 }
 
+.countdown-box {
+  margin-top: 12px;
+  display: inline-block;
+  background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
 /* Sticky Top Navigation Bar */
 .topnav {
   overflow: hidden;
@@ -80,7 +94,7 @@ body {
 
 .topnav a:hover,
 .topnav a.active {
-  background-color: #3b82f6;
+  background-color: var(--accent);
   color: #ffffff;
 }
 
@@ -136,7 +150,7 @@ body {
 
 .card h2 {
   margin: 0;
-  color: #1e3a8a;
+  color: var(--accent-dark);
   font-size: 24px;
 }
 
@@ -177,6 +191,181 @@ body {
   display: inline-block;
 }
 
+/* Family Flip Cards */
+.flip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.flip-card {
+  perspective: 800px;
+  height: 120px;
+  cursor: pointer;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s;
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-front,
+.flip-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.flip-front {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: var(--accent-dark);
+}
+
+.flip-front span {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.flip-back {
+  background: var(--accent);
+  color: #ffffff;
+  transform: rotateY(180deg);
+  font-size: 13px;
+}
+
+.flip-back p {
+  margin: 0;
+}
+
+/* Hobbies Photo Slideshow */
+.slideshow-container {
+  position: relative;
+  width: 100%;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  padding: 10px;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+}
+
+.hobby-slide {
+  display: none;
+}
+
+.hobby-slide:first-child {
+  display: block;
+}
+
+.hobby-slide img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+.slide-number {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: rgba(15, 23, 42, 0.75);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.slide-caption {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.slide-prev,
+.slide-next {
+  cursor: pointer;
+  position: absolute;
+  top: 45%;
+  transform: translateY(-50%);
+  width: auto;
+  padding: 10px 14px;
+  color: #ffffff;
+  background-color: rgba(15, 23, 42, 0.65);
+  border: none;
+  font-weight: bold;
+  font-size: 18px;
+  border-radius: 6px;
+  transition: background-color 0.25s;
+}
+
+.slide-prev {
+  left: 14px;
+}
+
+.slide-next {
+  right: 14px;
+}
+
+.slide-prev:hover,
+.slide-next:hover {
+  background-color: var(--accent);
+}
+
+.slide-dots {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.dot {
+  cursor: pointer;
+  height: 11px;
+  width: 11px;
+  margin: 0 4px;
+  background-color: #cbd5e1;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.25s, transform 0.2s;
+}
+
+.dot.active,
+.dot:hover {
+  background-color: var(--accent);
+  transform: scale(1.15);
+}
+
+.fade {
+  animation: fadeSlide 0.35s ease-in-out;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+
 /* Sidebar Avatar Image */
 .avatar-box {
   width: 100%;
@@ -191,7 +380,7 @@ body {
   object-fit: contain;
   background-color: #e2e8f0;
   border-radius: 50%;
-  border: 4px solid #3b82f6;
+  border: 4px solid var(--accent);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
 }
 
@@ -218,14 +407,13 @@ body {
 /* Info Grid & Pills */
 .info-grid {
   list-style: none;
-  padding: 0;
+  padding: 14px;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 10px;
   background: #f8fafc;
-  padding: 14px;
   border-radius: 8px;
-  border-left: 4px solid #3b82f6;
+  border-left: 4px solid var(--accent);
 }
 
 .pill-list {
@@ -245,9 +433,9 @@ body {
   font-weight: 500;
 }
 
-/* Buttons & Sprint Bot Mini-Game */
+/* Buttons, Swatches, FAQ & Guestbook */
 .btn {
-  background-color: #2563eb;
+  background-color: var(--accent);
   color: #ffffff;
   border: none;
   padding: 10px 18px;
@@ -255,11 +443,11 @@ body {
   cursor: pointer;
   font-size: 14px;
   font-weight: 600;
-  transition: background-color 0.25s;
+  transition: opacity 0.25s;
 }
 
 .btn:hover {
-  background-color: #1d4ed8;
+  opacity: 0.9;
 }
 
 .full-width {
@@ -269,13 +457,96 @@ body {
 .dynamic-note {
   font-weight: 600;
   margin-top: 10px;
-  color: #1e3a8a;
+  color: var(--accent-dark);
 }
 
+.small-muted {
+  font-size: 13px;
+  color: #64748b;
+  margin: 4px 0 10px 0;
+}
+
+.color-swatches {
+  display: flex;
+  gap: 10px;
+}
+
+.swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.faq-item {
+  margin-bottom: 8px;
+}
+
+.faq-question {
+  width: 100%;
+  text-align: left;
+  background: #eff6ff;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq-answer {
+  display: none;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border-left: 3px solid var(--accent);
+  font-size: 14px;
+}
+
+.faq-answer.open {
+  display: block;
+}
+
+.guestbook-form {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.guestbook-form h6 {
+  margin: 6px 0 2px 0;
+  font-size: 14px;
+}
+
+.guestbook-form input {
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.guestbook-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0 0;
+}
+
+.guestbook-list li {
+  background: #f8fafc;
+  border-left: 3px solid var(--accent);
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+/* Sprint Bot Mini-Game */
 .game-container {
   background: #2a1f3d;
   color: #ffffff;
-  border: 2px solid #3b82f6;
+  border: 2px solid var(--accent);
   padding: 16px;
   border-radius: 10px;
   text-align: center;
@@ -309,7 +580,7 @@ body {
 }
 
 .profile-card .subtitle {
-  color: #3b82f6;
+  color: var(--accent);
   font-weight: 600;
   margin-top: -8px;
 }
@@ -355,7 +626,7 @@ body {
 
 .quick-links a {
   text-decoration: none;
-  color: #2563eb;
+  color: var(--accent);
   font-weight: 500;
 }
 
@@ -371,6 +642,16 @@ body {
   padding: 24px 15px;
   margin-top: 25px;
   width: 100%;
+}
+
+.celebrate-btn {
+  margin-bottom: 8px;
+}
+
+.celebrate-note {
+  font-weight: 600;
+  color: #5cf2ff;
+  min-height: 20px;
 }
 
 .footer p {
@@ -408,10 +689,23 @@ body.dark-mode .card-header {
 }
 
 body.dark-mode .img-box,
-body.dark-mode .info-grid {
+body.dark-mode .slideshow-container,
+body.dark-mode .info-grid,
+body.dark-mode .faq-answer,
+body.dark-mode .guestbook-list li {
   background-color: #0f172a;
   border-color: #334155;
   color: #e2e8f0;
+}
+
+body.dark-mode .faq-question {
+  background-color: #0f172a;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+body.dark-mode .slide-caption {
+  color: #cbd5e1;
 }
 
 body.dark-mode .placeholder-fallback,
@@ -422,26 +716,19 @@ body.dark-mode .gallery-slot {
 
 /* Responsive Breakpoints */
 @media screen and (max-width: 800px) {
-  .row {
-    padding: 0 10px;
-  }
-
   .leftcolumn,
   .rightcolumn {
     width: 100%;
-    padding: 0;
+    padding-left: 0;
   }
 
-  .header h1 {
-    font-size: 30px;
-  }
-}
-
-@media screen and (max-width: 480px) {
-  .topnav a,
-  .topnav a.theme-btn {
+  .topnav a {
     float: none;
     width: 100%;
     text-align: left;
+  }
+
+  .topnav a.theme-btn {
+    float: none;
   }
 }
