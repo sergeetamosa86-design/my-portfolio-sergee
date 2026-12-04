@@ -15,6 +15,10 @@
       <h1>Getting to Know Me: My Personal Website</h1>
       <p>Hi! I'm <strong>Joshe Sergee Tamosa</strong> — welcome to my personal space on the web.</p>
       <div id="greeting-display" class="greeting-pill">Welcome, Visitor!</div>
+      <div class="countdown-box">
+        <span>⏳ Project Due In (Dec 5, 2026 11:59 PM):</span>
+        <strong id="due-countdown">Loading...</strong>
+      </div>
     </div>
   </header>
 
@@ -29,12 +33,13 @@
     <a href="#dreams">Dreams</a>
     <a href="#games">Favorite Games</a>
     <a href="#lessons">Term 2 Lessons</a>
+    <a href="#faq-guestbook">Q&A & Guestbook</a>
     <a href="javascript:void(0)" class="theme-btn" onclick="toggleDarkMode()">🌓 Theme</a>
   </nav>
 
   <!-- MAIN TWO-COLUMN LAYOUT -->
   <main class="row">
-    
+
     <!-- LEFT COLUMN (75% - Main Sections) -->
     <div class="leftcolumn">
 
@@ -55,8 +60,8 @@
           <li><strong>Strand / School:</strong> Grade 11 Tech-Pro-ICT (LCBA)</li>
           <li><strong>Hometown:</strong> Calamba, Laguna</li>
         </ul>
-        <p>Hey there! I'm <strong>Joshe Sergee Tamosa</strong>, an 18-year-old Senior High School student from Calamba, Laguna. I'm someone who enjoys balancing tech and active life—whether I'm building websites and coding in class, hitting the basketball court, or spending time with animals. I value genuine friendships, loyalty, and continuously learning new skills that help me grow every day.</p>
-        <button class="btn" onclick="showFunFact()">✨ Reveal a Fun Fact</button>
+        <p>Hey there! I'm <strong>Joshe Sergee Tamosa</strong>, an 18-year-old Senior High School student from Calamba, Laguna. I'm someone who enjoys balancing tech and active life whether I'm building websites and coding in class, hitting the basketball court, or spending time with animals. I value genuine friendships, loyalty, and continuously learning new skills that help me grow every day.</p>
+        <button type="button" class="btn" onclick="showFunFact()">✨ Reveal a Fun Fact</button>
         <p id="fun-fact-text" class="dynamic-note"></p>
       </section>
 
@@ -72,12 +77,49 @@
           <div class="placeholder-fallback">[Add family.jpg]</div>
         </div>
         <p>My family is the foundation of everything I do. Through every school deadline, challenge, and milestone, they are always behind me with constant support, guidance, and encouragement. They taught me the importance of hard work, respect, and staying grounded no matter how big my dreams get.</p>
+
+        <!-- Clickable Family Flip Cards -->
+        <div class="flip-grid">
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <strong>👨‍👩‍👦 Parents</strong>
+                <span>Tap to flip</span>
+              </div>
+              <div class="flip-back">
+                <p>My constant guides who teach me discipline, respect, and patience every day.</p>
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <strong> brothers / Siblings</strong>
+                <span>Tap to flip</span>
+              </div>
+              <div class="flip-back">
+                <p>Always there for shared laughs, school grind moments, and solid support.</p>
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <strong>🏡 Home Base</strong>
+                <span>Tap to flip</span>
+              </div>
+              <div class="flip-back">
+                <p>My safe space in Calamba where I recharge after busy days.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- 3. MY FRIENDS -->
       <section class="card" id="friends">
         <div class="card-header">
-          <h2>My Friends</h2>    
+          <h2>My Friends</h2>
           <span class="tag">Day Ones</span>
         </div>
         <h5>My OG Squad Since Grade 7</h5>
@@ -99,7 +141,7 @@
           <img src="circle.jpg" alt="My Other Circle and Relatives" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
           <div class="placeholder-fallback">[Add circle.jpg]</div>
         </div>
-        <p>Outside of my day-one squad, I'm grateful to have another awesome circle of friends and classmates in Senior High School, along with supportive relatives. Sharing group projects, everyday classroom laughs, and basketball runs with them makes every school day more memorable and keeps me motivated.</p>
+        <p>Outside of my day-one squad, I'm grateful to have another awesome circle of friends and classmates in my Grade 9 & 10 Journey, along with supportive relatives. Sharing group projects, everyday classroom laughs, and basketball runs with them makes every school day more memorable and keeps me motivated.</p>
       </section>
 
       <!-- 5. HOBBIES / OTHER ACTIVITIES -->
@@ -108,19 +150,48 @@
           <h2>Hobbies & Other Activities</h2>
           <span class="tag">Passions</span>
         </div>
-        <h5>Basketball, Coding & Everyday Pastimes</h5>
-        <div class="img-box">
-          <img src="hobbies.jpg" alt="Basketball and Hobbies" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-          <div class="placeholder-fallback">[Add hobbies.jpg]</div>
+        <h5>Basketball, Music, Mobile Gaming & Everyday Pastimes</h5>
+
+        <!-- Hobbies Photo Slideshow -->
+        <div class="slideshow-container" id="hobbies-slideshow">
+          <div class="hobby-slide fade">
+            <div class="slide-number">1 / 3</div>
+            <img src="hobbies.jpg" alt="Basketball and Hobbies 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="placeholder-fallback">[Add hobbies.jpg]</div>
+            <div class="slide-caption">Basketball Runs — Staying Active & Competitive</div>
+          </div>
+
+          <div class="hobby-slide fade">
+            <div class="slide-number">2 / 3</div>
+            <img src="hobbies2.jpg" alt="Listening to Music" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="placeholder-fallback">[Add hobbies2.jpg]</div>
+            <div class="slide-caption">Listening to Music — Unwinding & Staying in the Zone</div>
+          </div>
+
+          <div class="hobby-slide fade">
+            <div class="slide-number">3 / 3</div>
+            <img src="hobbies3.jpg" alt="Mobile Gaming" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="placeholder-fallback">[Add hobbies3.jpg]</div>
+            <div class="slide-caption">Mobile Gaming — Grinding Rank & Squad Matches</div>
+          </div>
+
+          <button type="button" class="slide-prev" onclick="changeHobbySlide(-1)" aria-label="Previous Slide">&#10094;</button>
+          <button type="button" class="slide-next" onclick="changeHobbySlide(1)" aria-label="Next Slide">&#10095;</button>
         </div>
+
+        <div class="slide-dots">
+          <span class="dot active" onclick="goToHobbySlide(0)"></span>
+          <span class="dot" onclick="goToHobbySlide(1)"></span>
+          <span class="dot" onclick="goToHobbySlide(2)"></span>
+        </div>
+
         <div class="pill-list">
           <span class="pill">🏀 Playing Basketball</span>
-          <span class="pill">💻 Web Design & Coding</span>
-          <span class="pill">🐾 Caring for Dogs & Cats</span>
-          <span class="pill">🎮 Mobile Gaming</span>
           <span class="pill">🎵 Listening to Music</span>
+          <span class="pill">🎮 Mobile Gaming</span>
+          
         </div>
-        <p><strong>Basketball</strong> is my favorite sport and go-to way to stay active, clear my mind, and compete with friends. Aside from hitting the court, I also enjoy designing web layouts, gaming during my downtime, and hanging out with pets.</p>
+        <p><strong>Basketball</strong> is my favorite sport and go-to way to stay active, clear my mind, and compete with friends. Aside from hitting the court, I also enjoy playing games during my downtime, listening to music, and hanging out with pets.</p>
       </section>
 
       <!-- 6. MY DREAMS / AMBITIONS -->
@@ -145,7 +216,7 @@
         </div>
         <h5>Online Favorites & Sprint Bot Endless Runner</h5>
         <p><strong>My Top Online Games:</strong> When I want to unwind or squad up with friends, I love playing <strong>Mobile Legends: Bang Bang (ML)</strong> and <strong>Call of Duty: Mobile (CODM)</strong>. Both games keep me hooked because of the fast-paced teamwork, strategy, and clutch moments with the squad.</p>
-        
+
         <!-- Sprint Bot: HTML5 Canvas Endless Runner -->
         <div class="game-container">
           <h3>🤖 Sprint Bot (Endless Runner)</h3>
@@ -169,6 +240,32 @@
         </ul>
       </section>
 
+      <!-- 9. ASK ME ANYTHING (FAQ) & GUESTBOOK -->
+      <section class="card" id="faq-guestbook">
+        <div class="card-header">
+          <h2>Ask Me Anything & Guestbook</h2>
+          <span class="tag">Interactive</span>
+        </div>
+        <h5>Quick Q&A and Visitor Notes</h5>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" onclick="toggleFaq(this)">Why do you want to become a Veterinarian?</button>
+          <div class="faq-answer">I genuinely love dogs, cats, and animals, and I want a career where I can help heal and care for them.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question" onclick="toggleFaq(this)">What are your go-to games after class?</button>
+          <div class="faq-answer">Mobile Legends (ML), Call of Duty: Mobile (CODM), and testing out browser games like Sprint Bot.</div>
+        </div>
+
+        <form class="guestbook-form" onsubmit="addGuestEntry(event)">
+          <h6>Leave a Guestbook Note</h6>
+          <input type="text" id="guest-name" placeholder="Your name" required />
+          <input type="text" id="guest-msg" placeholder="Write a short message..." required />
+          <button type="submit" class="btn">Post Note</button>
+        </form>
+        <ul id="guestbook-list" class="guestbook-list"></ul>
+      </section>
+
     </div>
 
     <!-- RIGHT COLUMN (25% - Sidebar) -->
@@ -182,7 +279,19 @@
         <h3>Joshe Sergee Tamosa</h3>
         <p class="subtitle">18 • Calamba, Laguna</p>
         <p>An animal lover at heart who adores dogs and cats, enjoys playing basketball and online games, and dreams of becoming a Veterinarian someday.</p>
-        <button class="btn full-width" onclick="sayHello()">👋 Say Hello!</button>
+        <button type="button" class="btn full-width" onclick="sayHello()">👋 Say Hello!</button>
+      </div>
+
+      <!-- Make It Yours: Accent Color Picker -->
+      <div class="card">
+        <h3>Make It Yours</h3>
+        <p class="small-muted">Pick an accent color:</p>
+        <div class="color-swatches">
+          <button type="button" class="swatch" style="background:#2563eb;" onclick="setAccent('#2563eb','#1e3a8a')" title="Royal Blue"></button>
+          <button type="button" class="swatch" style="background:#0d9488;" onclick="setAccent('#0d9488','#115e59')" title="Teal"></button>
+          <button type="button" class="swatch" style="background:#7c3aed;" onclick="setAccent('#7c3aed','#4c1d95')" title="Violet"></button>
+          <button type="button" class="swatch" style="background:#e11d48;" onclick="setAccent('#e11d48','#881337')" title="Rose"></button>
+        </div>
       </div>
 
       <div class="card">
@@ -208,6 +317,7 @@
         <ul class="quick-links">
           <li><a href="#home">↑ Back to Top (#home)</a></li>
           <li><a href="#who-am-i">→ Who Am I?</a></li>
+          <li><a href="#hobbies">→ Hobbies Slideshow</a></li>
           <li><a href="#dreams">→ Future Veterinarian</a></li>
           <li><a href="#games">→ Play Sprint Bot</a></li>
         </ul>
@@ -218,10 +328,12 @@
 
   <!-- FOOTER -->
   <footer class="footer">
+    <button type="button" class="btn celebrate-btn" onclick="celebrateProject()">🎉 Celebrate!</button>
+    <p id="celebrate-note" class="celebrate-note"></p>
     <p>&copy; 2026 <strong>Joshe Sergee Tamosa</strong> • Getting to Know Me: My Personal Website</p>
     <p class="footer-contact">
       <strong>Address:</strong> Barangay Looc, Calamba, Laguna &nbsp;|&nbsp;
-      <strong>Contact Number:</strong> 09XX-XXX-XXXX
+      <strong>Contact Number:</strong> 0950-343-9789
     </p>
     <p class="footer-sub">Computer Programming (Term 2) – Final Project</p>
   </footer>
@@ -232,8 +344,8 @@
     window.addEventListener("DOMContentLoaded", () => {
       const hour = new Date().getHours();
       const greetEl = document.getElementById("greeting-display");
-      if (hour < 12) greetEl.textContent = "☀️ Good Morning! Welcome to Joshe's portfolio.";
-      else if (hour < 18) greetEl.textContent = "🌤️ Good Afternoon! Welcome to Joshe's portfolio.";
+      if (hour < 12) greetEl.textContent = "☀️ Good Morning! Welcome to Sergee portfolio.";
+      else if (hour < 18) greetEl.textContent = "🌤️ Good Afternoon! Welcome to Sergee portfolio.";
       else greetEl.textContent = "🌙 Good Evening! Welcome to Joshe's portfolio.";
     });
 
@@ -264,6 +376,84 @@
     // 4. Dark Mode Toggle
     function toggleDarkMode() {
       document.body.classList.toggle("dark-mode");
+    }
+
+    // 4.5 Hobbies Photo Slideshow
+    let hobbySlideIndex = 0;
+    function showHobbySlide(index) {
+      const slides = document.querySelectorAll("#hobbies-slideshow .hobby-slide");
+      const dots = document.querySelectorAll("#hobbies .dot");
+      if (!slides.length) return;
+
+      if (index >= slides.length) hobbySlideIndex = 0;
+      else if (index < 0) hobbySlideIndex = slides.length - 1;
+      else hobbySlideIndex = index;
+
+      slides.forEach((slide, i) => {
+        slide.style.display = i === hobbySlideIndex ? "block" : "none";
+      });
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === hobbySlideIndex);
+      });
+    }
+
+    function changeHobbySlide(step) {
+      showHobbySlide(hobbySlideIndex + step);
+    }
+
+    function goToHobbySlide(index) {
+      showHobbySlide(index);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      showHobbySlide(0);
+    });
+
+    // 4.6 Countdown, Accent Picker, FAQ, Guestbook & Celebrate
+    function updateDueCountdown() {
+      const target = new Date("2026-12-05T23:59:00").getTime();
+      const diff = Math.max(0, target - Date.now());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+      const el = document.getElementById("due-countdown");
+      if (el) el.textContent = `${days}d : ${hours}h : ${mins}m : ${secs}s`;
+    }
+    setInterval(updateDueCountdown, 1000);
+    window.addEventListener("DOMContentLoaded", updateDueCountdown);
+
+    function setAccent(primary, dark) {
+      document.documentElement.style.setProperty("--accent", primary);
+      document.documentElement.style.setProperty("--accent-dark", dark);
+    }
+
+    function toggleFaq(btn) {
+      const answer = btn.nextElementSibling;
+      answer.classList.toggle("open");
+    }
+
+    function addGuestEntry(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById("guest-name");
+      const msgInput = document.getElementById("guest-msg");
+      const list = document.getElementById("guestbook-list");
+      const li = document.createElement("li");
+      li.innerHTML = `<strong>${escapeHtml(nameInput.value.trim())}:</strong> ${escapeHtml(msgInput.value.trim())}`;
+      list.prepend(li);
+      nameInput.value = "";
+      msgInput.value = "";
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function celebrateProject() {
+      const note = document.getElementById("celebrate-note");
+      if (note) note.textContent = "🎉 Great job, Sergee! Term 2 Personal Portfolio is looking solid!";
     }
 
     // 5. Sprint Bot: HTML5 Canvas Endless Runner (Fitted inside #games card)
